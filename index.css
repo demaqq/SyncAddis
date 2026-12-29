@@ -1309,3 +1309,16 @@ input[type="checkbox"]:focus-visible {
         height: 260px;
     }
 }
+
+.btn-outline:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+span.forgot-password {
+    color: var(--gray-500);
+}
+
+span.forgot-password:hover {
+    text-decoration: none;
+}

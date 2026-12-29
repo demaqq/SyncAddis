@@ -174,7 +174,7 @@
                             <input type="checkbox" id="rememberCitizen">
                             <label for="rememberCitizen">Remember me</label>
                         </div>
-                        <a href="#" class="forgot-password">Forgot password?</a>
+                        <span class="forgot-password">Password reset is not in this demo</span>
                     </div>
                     <button type="submit" class="btn-login-submit">
                         <span class="spinner"></span>
@@ -182,7 +182,7 @@
                     </button>
                 </form>
                 <div class="login-footer">
-                    <p>Don't have an account? <a href="#" onclick="showPage('home')">Register as a citizen</a></p>
+                    <p>Registration is not part of this demo. Use the demo sign-in above.</p>
                 </div>
             </div>
         </section>
@@ -208,7 +208,7 @@
                             <input type="checkbox" id="rememberAdmin">
                             <label for="rememberAdmin">Remember me</label>
                         </div>
-                        <a href="#" class="forgot-password">Forgot password?</a>
+                        <span class="forgot-password">Password reset is not in this demo</span>
                     </div>
                     <button type="submit" class="btn-login-submit">
                         <span class="spinner"></span>
@@ -290,7 +290,7 @@
                     </div>
                     
                     <div class="application-actions" style="margin-top: 1.5rem;">
-                        <button class="btn-outline">
+                        <button class="btn-outline" disabled title="Not available in this demo">
                             <i class="fas fa-eye" aria-hidden="true"></i> View Details
                         </button>
                     </div>
@@ -489,7 +489,7 @@
                         <li><a href="#" class="admin-menu-item" onclick="event.preventDefault(); showAdminSection('units')">
                             <i class="fas fa-building" aria-hidden="true"></i> Administrative Units
                         </a></li>
-                        <li><a href="#" class="admin-menu-item" onclick="logout()">
+                        <li><a href="#" class="admin-menu-item" onclick="event.preventDefault(); logout()">
                             <i class="fas fa-sign-out-alt" aria-hidden="true"></i> Logout
                         </a></li>
                     </ul>
@@ -555,7 +555,7 @@
                             <div class="section-header">
                                 <h2 class="section-title">All Applications</h2>
                                 <div class="section-actions">
-                                    <button class="btn-outline">
+                                    <button class="btn-outline" disabled title="Not available in this demo">
                                         <i class="fas fa-filter" aria-hidden="true"></i> Filter
                                     </button>
                                 </div>
@@ -693,19 +693,19 @@
                 <div class="footer-section">
                     <h3>Quick Links</h3>
                     <ul>
-                        <li><a href="#" onclick="showPage('home')">Home</a></li>
-                        <li><a href="#" onclick="showPage('citizen')">Citizen Portal</a></li>
-                        <li><a href="#" onclick="showPage('login')">Citizen Login</a></li>
-                        <li><a href="#" onclick="showPage('admin-login')">Admin Login</a></li>
+                        <li><a href="#" onclick="event.preventDefault(); showPage('home')">Home</a></li>
+                        <li><a href="#" onclick="event.preventDefault(); showPage('citizen')">Citizen Portal</a></li>
+                        <li><a href="#" onclick="event.preventDefault(); showPage('login')">Citizen Login</a></li>
+                        <li><a href="#" onclick="event.preventDefault(); showPage('admin-login')">Admin Login</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
                     <h3>Services</h3>
                     <ul>
-                        <li><a href="#" onclick="showPage('apply-birth')">Birth Certificate</a></li>
-                        <li><a href="#" onclick="showPage('apply-marriage')">Marriage Certificate</a></li>
-                        <li><a href="#" onclick="showPage('apply-business')">Business Permit</a></li>
-                        <li><a href="#">Residence Certificate</a></li>
+                        <li><a href="#" onclick="event.preventDefault(); showPage('apply-birth')">Birth Certificate</a></li>
+                        <li><a href="#" onclick="event.preventDefault(); showPage('apply-marriage')">Marriage Certificate</a></li>
+                        <li><a href="#" onclick="event.preventDefault(); showPage('apply-business')">Business Permit</a></li>
+                        <li><span style="color: var(--gray-400);">Residence Certificate (coming soon)</span></li>
                     </ul>
                 </div>
                 <div class="footer-section">
