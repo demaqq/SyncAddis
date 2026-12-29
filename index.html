@@ -880,12 +880,17 @@
 
     // --- Admin Dashboard Charts ---
 
+    // Canvas can't read CSS variables, so look the colour up first.
+    function cssVar(name) {
+        return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
     function initAdminCharts() {
         const appCtx = document.getElementById('applicationsChart');
         const srvCtx = document.getElementById('serviceChart');
 
         Chart.defaults.font.family = "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif";
-        Chart.defaults.color = 'var(--gray-600)';
+        Chart.defaults.color = cssVar('--gray-600');
 
         if (appCtx && !applicationsChartInstance) {
             applicationsChartInstance = new Chart(appCtx, {
@@ -896,7 +901,7 @@
                         label: 'Applications',
                         data: [120, 88, 65, 92, 45, 30],
                         backgroundColor: 'rgba(30, 64, 175, 0.7)',
-                        borderColor: 'var(--primary-dark)',
+                        borderColor: cssVar('--primary-dark'),
                         borderRadius: 5,
                         borderWidth: 1
                     }]
@@ -906,7 +911,7 @@
                     maintainAspectRatio: false,
                     plugins: { legend: { display: false } },
                     scales: {
-                        y: { beginAtZero: true, grid: { color: 'var(--gray-200)' } },
+                        y: { beginAtZero: true, grid: { color: cssVar('--gray-200') } },
                         x: { grid: { display: false } }
                     }
                 }
@@ -921,11 +926,11 @@
                     datasets: [{
                         data: [450, 310, 190],
                         backgroundColor: [
-                            'var(--primary)',
-                            'var(--secondary)',
-                            'var(--success)'
+                            cssVar('--primary'),
+                            cssVar('--secondary'),
+                            cssVar('--success')
                         ],
-                        borderColor: 'var(--light)',
+                        borderColor: cssVar('--light'),
                         borderWidth: 4
                     }]
                 },
