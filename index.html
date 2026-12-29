@@ -757,7 +757,7 @@
         window.scrollTo(0, 0);
     }
 
-    function showAdminSection(sectionId) {
+    function showAdminSection(sectionId, scrollToSection = true) {
         // Hide all admin sections
         document.querySelectorAll('.admin-section').forEach(section => {
             section.classList.remove('active');
@@ -771,6 +771,12 @@
             item.classList.remove('active');
         });
         document.querySelector(`.admin-menu-item[onclick*="'${sectionId}'"]`).classList.add('active');
+
+        // On narrow screens the menu sits above the content and fills the
+        // screen, so bring the chosen section into view.
+        if (scrollToSection && window.matchMedia('(max-width: 992px)').matches) {
+            document.getElementById('admin-' + sectionId + '-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
     }
 
     // --- Authentication ---
@@ -791,7 +797,7 @@
                 activeUser = { type: 'admin', name: 'Addis Admin', avatar: 'AA', role: 'Demo Administrator' };
                 updateHeader();
                 showPage('admin-dashboard');
-                showAdminSection('dashboard');
+                showAdminSection('dashboard', false);
                 initAdminCharts();
             } else {
                 activeUser = { type: 'citizen', name: 'Citizen User', avatar: 'CU', role: 'Demo Citizen' };
