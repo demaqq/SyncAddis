@@ -1231,3 +1231,12 @@ footer {
     margin-bottom: 1.5rem;
     font-size: 0.9rem;
 }
+
+/* Keyboard focus */
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input[type="checkbox"]:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+}
