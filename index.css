@@ -164,7 +164,9 @@ header {
 
 /* Main Content */
 .main-content {
-    padding: 2rem 0;
+    /* Keep the container's side padding (a plain "2rem 0" removed it, so
+       cards touched the screen edges). */
+    padding: 2rem 1rem;
     min-height: calc(100vh - 120px);
 }
 
