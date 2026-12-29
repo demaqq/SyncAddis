@@ -1240,3 +1240,72 @@ input[type="checkbox"]:focus-visible {
     outline: 3px solid #f59e0b;
     outline-offset: 2px;
 }
+
+/* Small screens (phones) */
+.modal-content {
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+    /* The stacked header is tall on phones; let it scroll away instead of covering half the screen. */
+    header {
+        position: static;
+    }
+
+    .auth-buttons,
+    .modal-footer {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .tab-btn,
+    .btn-login {
+        padding: 0.75rem 1rem;
+    }
+
+    .hero-section {
+        padding: 2.5rem 0;
+    }
+
+    .hero-content {
+        padding: 0 1rem;
+    }
+
+    .hero-content h1,
+    .citizen-header h2 {
+        font-size: 2rem;
+    }
+
+    .features-grid,
+    .services-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    }
+
+    .login-container {
+        margin: 2rem auto;
+    }
+
+    .login-form,
+    .application-form {
+        padding: 1.5rem;
+    }
+
+    .modal-header,
+    .modal-body,
+    .modal-footer {
+        padding: 1rem 1.25rem;
+    }
+
+    .modal-body-content {
+        padding: 0.5rem 0;
+    }
+
+    .modal-summary-row {
+        gap: 1rem;
+    }
+
+    .chart-container {
+        height: 260px;
+    }
+}
