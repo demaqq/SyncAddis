@@ -789,15 +789,15 @@
             
             if (userType === 'admin') {
                 activeUser = { type: 'admin', name: 'Addis Admin', avatar: 'AA', role: 'Demo Administrator' };
+                updateHeader();
                 showPage('admin-dashboard');
                 initAdminCharts();
             } else {
                 activeUser = { type: 'citizen', name: 'Citizen User', avatar: 'CU', role: 'Demo Citizen' };
                 document.getElementById('citizenWelcome').innerText = `Welcome back, ${activeUser.name}!`;
+                updateHeader();
                 showPage('citizen');
             }
-            
-            updateHeader();
         }, 1000);
     }
 
@@ -896,9 +896,27 @@
         return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
     }
 
+    // If the Chart.js CDN can't load (offline, blocked network), say so in
+    // place of each chart instead of leaving blank boxes or throwing.
+    function showChartFallback(canvas) {
+        if (!canvas || canvas.dataset.fallback) return;
+        canvas.dataset.fallback = '1';
+        canvas.style.display = 'none';
+        const msg = document.createElement('p');
+        msg.className = 'chart-fallback';
+        msg.textContent = 'Chart unavailable: the chart library could not load. Check your connection and reload the page.';
+        canvas.parentNode.appendChild(msg);
+    }
+
     function initAdminCharts() {
         const appCtx = document.getElementById('applicationsChart');
         const srvCtx = document.getElementById('serviceChart');
+
+        if (typeof Chart === 'undefined') {
+            showChartFallback(appCtx);
+            showChartFallback(srvCtx);
+            return;
+        }
 
         Chart.defaults.font.family = "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif";
         Chart.defaults.color = cssVar('--gray-600');
