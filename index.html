@@ -825,18 +825,45 @@
     // --- Application & Modal Logic ---
 
     function submitApplication(type) {
-        const appId = `${type.slice(0, 2).toUpperCase()}-2025-${Math.floor(Math.random() * 900) + 100}`;
+        const now = new Date();
+        const appId = `${type.slice(0, 2).toUpperCase()}-${now.getFullYear()}-${Math.floor(Math.random() * 900) + 100}`;
         const serviceName = type === 'birth' ? 'Birth Certificate' : (type === 'marriage' ? 'Marriage Certificate' : 'Business Permit');
-        const submitDate = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: '2025' });
+        // 'numeric' is the valid option; a literal year like '2025' throws a RangeError and stopped the modal from opening.
+        const submitDate = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
         // Update modal content
         document.getElementById('generatedAppId').innerText = appId;
         document.getElementById('modalAppId').innerText = appId;
         document.getElementById('modalServiceType').innerText = serviceName;
         document.getElementById('modalSubmitDate').innerText = submitDate;
-        
+
+        addApplicationCard(serviceName, appId, submitDate);
+        const form = document.getElementById('apply-' + type + '-page').querySelector('form');
+        if (form) form.reset();
+
         // Show modal
         document.getElementById('notificationModal').style.display = 'flex';
+    }
+
+    // Adds the just-submitted application to "My Applications" so the
+    // "View My Applications" button shows it (kept in this page only).
+    function addApplicationCard(serviceName, appId, submitDate) {
+        const list = document.getElementById('citizenApplications');
+        const template = list && list.querySelector('.application-card');
+        if (!template) return;
+        const card = template.cloneNode(true);
+        card.querySelector('.application-id').textContent = serviceName;
+        const values = card.querySelectorAll('.detail-value');
+        if (values[0]) values[0].textContent = appId;
+        if (values[1]) values[1].textContent = submitDate;
+        const badge = card.querySelector('.status-badge');
+        if (badge) badge.innerHTML = '<i class="fas fa-paper-plane"></i> Submitted';
+        const bar = card.querySelector('.progress-bar');
+        if (bar) bar.style.width = '25%';
+        card.querySelectorAll('.progress-step').forEach((step, i) => {
+            step.classList.toggle('active', i === 0);
+        });
+        list.insertBefore(card, list.firstChild);
     }
 
     function closeModal() {
@@ -917,6 +944,13 @@
     
     // Initial setup
     document.addEventListener('DOMContentLoaded', () => {
+        // Births and marriages being registered can't be in the future.
+        const today = new Date();
+        const todayIso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+        ['birthDate', 'marriageDate'].forEach(id => {
+            const input = document.getElementById(id);
+            if (input) input.max = todayIso;
+        });
         showPage('home');
     });
 
