@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SyncAddis - Integrated E-Government Platform</title>
+    <title>SyncAddis - Integrated E-Government Platform (Prototype)</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="index.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -49,10 +49,15 @@
         </div>
     </header>
 
+    <div class="demo-banner" role="note">
+        <i class="fas fa-info-circle" aria-hidden="true"></i>
+        Prototype for demonstration only. SyncAddis is not an official Addis Ababa City Administration service: nothing you enter is sent or stored, and no real certificate or permit is issued.
+    </div>
+
     <div id="notificationModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3 class="modal-title" id="modalTitle">Application Submitted Successfully!</h3>
+                <h3 class="modal-title" id="modalTitle">Demo Application Created</h3>
                 <button class="modal-close" onclick="closeModal()">&times;</button>
             </div>
             <div class="modal-body">
@@ -60,10 +65,11 @@
                     <div class="modal-icon-wrapper">
                         <i class="fas fa-check"></i>
                     </div>
-                    <h4>Your application has been submitted!</h4>
+                    <h4>This is a demo: nothing was sent</h4>
                     <p>
-                        Your application ID is <strong id="generatedAppId">BC-2025-892</strong>. 
-                        You can track the status of your application in the "My Applications" section.
+                        Demo reference <strong id="generatedAppId">BC-2025-892</strong> exists only in this browser tab.
+                        No government office received your details and no certificate will be issued.
+                        You can see it under "My Applications" until you reload the page.
                     </p>
                     <div class="modal-summary">
                         <div class="modal-summary-row">
@@ -79,7 +85,7 @@
                             <strong id="modalSubmitDate">Nov 10, 2025</strong>
                         </div>
                         <div class="modal-summary-row">
-                            <span>Processing Time</span>
+                            <span>Processing Time (example)</span>
                             <strong>3-5 days</strong>
                         </div>
                     </div>
@@ -137,24 +143,10 @@
             </div>
 
             <div style="text-align: center; padding: 3rem 0; background: var(--gray-100); border-radius: 1.5rem;">
-                <h3 style="font-size: 2rem; font-weight: 700; margin-bottom: 1rem; color: var(--dark);">Trusted by Addis Ababa City Administration</h3>
-                <p style="font-size: 1.25rem; color: var(--gray-600); max-width: 800px; margin: 0 auto 2rem;">
-                    SyncAddis is the official e-government platform for Addis Ababa, serving over 100,000 citizens and 500 administrative offices.
+                <h3 style="font-size: 2rem; font-weight: 700; margin-bottom: 1rem; color: var(--dark);">A Prototype for Addis Ababa</h3>
+                <p style="font-size: 1.25rem; color: var(--gray-600); max-width: 800px; margin: 0 auto;">
+                    SyncAddis is a concept prototype showing how kebele, woreda, and sub-city services could work together online. It is not connected to any government office.
                 </p>
-                <div style="display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;">
-                    <div style="text-align: center;">
-                        <div style="font-size: 2.5rem; font-weight: 800; color: var(--primary);">100K+</div>
-                        <div style="color: var(--gray-600);">Citizens Served</div>
-                    </div>
-                    <div style="text-align: center;">
-                        <div style="font-size: 2.5rem; font-weight: 800; color: var(--primary);">500+</div>
-                        <div style="color: var(--gray-600);">Administrative Offices</div>
-                    </div>
-                    <div style="text-align: center;">
-                        <div style="font-size: 2.5rem; font-weight: 800; color: var(--primary);">95%</div>
-                        <div style="color: var(--gray-600);">Satisfaction Rate</div>
-                    </div>
-                </div>
             </div>
         </section>
 
@@ -165,6 +157,7 @@
                     <p>Access your applications and services</p>
                 </div>
                 <form class="login-form" onsubmit="event.preventDefault(); login('citizen')">
+                    <p class="demo-note">Demo sign-in: any ID and password work. Do not enter a real password.</p>
                     <div class="form-group">
                         <label class="form-label" for="citizenId">Citizen ID / Phone Number</label>
                         <input type="text" id="citizenId" class="form-input" placeholder="Enter your ID (e.g., 'citizen')" required value="citizen">
@@ -198,6 +191,7 @@
                     <p>Access the administrative dashboard</p>
                 </div>
                 <form class="login-form" onsubmit="event.preventDefault(); login('admin')">
+                    <p class="demo-note">Demo sign-in: any username and password work. Do not enter a real password.</p>
                     <div class="form-group">
                         <label class="form-label" for="adminUsername">Username</label>
                         <input type="text" id="adminUsername" class="form-input" placeholder="Enter your username" required value="admin">
@@ -219,7 +213,7 @@
                     </button>
                 </form>
                 <div class="login-footer">
-                    <p>Having trouble? Contact IT Support: <a href="tel:+251900000000">+251-900-000000</a></p>
+                    <p>This is a demo: there is no IT support line yet.</p>
                 </div>
             </div>
         </section>
@@ -498,7 +492,7 @@
                             <div class="section-header" style="border-bottom: none; padding-bottom: 0; margin-bottom: 0;">
                                 <h2 class="section-title">Administrator Dashboard</h2>
                                 <div class="section-actions">
-                                    <span style="color: var(--gray-600);">Last updated: <span id="lastUpdated">Nov 10, 2025 2:30 PM</span></span>
+                                    <span style="color: var(--gray-600);" id="lastUpdated">Sample data for demonstration, not real figures</span>
                                 </div>
                             </div>
                         </div>
@@ -533,13 +527,13 @@
 
                         <div class="charts-row">
                             <div class="admin-card">
-                                <h3 class="section-title" style="margin-bottom: 1.5rem;">Applications per Kebele (Last 30 Days)</h3>
+                                <h3 class="section-title" style="margin-bottom: 1.5rem;">Applications per Kebele (Sample Data)</h3>
                                 <div class="chart-container">
                                     <canvas id="applicationsChart"></canvas>
                                 </div>
                             </div>
                             <div class="admin-card">
-                                <h3 class="section-title" style="margin-bottom: 1.5rem;">Service Breakdown</h3>
+                                <h3 class="section-title" style="margin-bottom: 1.5rem;">Service Breakdown (Sample Data)</h3>
                                 <div class="chart-container">
                                     <canvas id="serviceChart"></canvas>
                                 </div>
@@ -708,14 +702,12 @@
                 <div class="footer-section">
                     <h3>Support</h3>
                     <ul class="footer-contact">
-                        <li><i class="fas fa-phone"></i> Call Center: 900</li>
-                        <li><i class="fas fa-comment"></i> WhatsApp: +251-900-000-001</li>
-                        <li><i class="fas fa-map-marker-alt"></i> Location: Arat Kilo, Addis Ababa</li>
+                        <li><i class="fas fa-info-circle"></i> Prototype only: no call center, WhatsApp line, or office yet.</li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                &copy; 2025 SyncAddis. All Rights Reserved.
+                &copy; 2025 SyncAddis prototype. Not an official government website.
             </div>
         </div>
     </footer>
@@ -787,11 +779,11 @@
             authBtn.disabled = false;
             
             if (userType === 'admin') {
-                activeUser = { type: 'admin', name: 'Addis Admin', avatar: 'AA', role: 'System Administrator' };
+                activeUser = { type: 'admin', name: 'Addis Admin', avatar: 'AA', role: 'Demo Administrator' };
                 showPage('admin-dashboard');
                 initAdminCharts();
             } else {
-                activeUser = { type: 'citizen', name: 'Citizen User', avatar: 'CU', role: 'Verified Citizen' };
+                activeUser = { type: 'citizen', name: 'Citizen User', avatar: 'CU', role: 'Demo Citizen' };
                 document.getElementById('citizenWelcome').innerText = `Welcome back, ${activeUser.name}!`;
                 showPage('citizen');
             }
