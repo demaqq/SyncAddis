@@ -1242,8 +1242,17 @@ input[type="checkbox"]:focus-visible {
 }
 
 /* Small screens (phones) */
+/* Keep the dialog's buttons on screen: only the body scrolls when the
+   dialog is taller than the window. */
 .modal-content {
     max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
     overflow-y: auto;
 }
 
@@ -1299,6 +1308,22 @@ input[type="checkbox"]:focus-visible {
 
     .modal-body-content {
         padding: 0.5rem 0;
+    }
+
+    .modal-icon-wrapper {
+        width: 56px;
+        height: 56px;
+        margin-bottom: 1rem;
+    }
+
+    .modal-title,
+    .modal-body h4 {
+        font-size: 1.25rem;
+    }
+
+    .modal-body p {
+        font-size: 1rem;
+        margin-bottom: 1.25rem;
     }
 
     .modal-summary-row {
