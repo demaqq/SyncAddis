@@ -255,7 +255,7 @@
                 </div>
             </div>
 
-            <h3 style="font-size: 1.75rem; font-weight: 700; margin: 3rem 0 1.5rem; color: var(--dark);" id="myApplicationsAnchor">My Applications</h3>
+            <h3 style="font-size: 1.75rem; font-weight: 700; margin: 3rem 0 1.5rem; color: var(--dark);" id="myApplicationsAnchor" tabindex="-1">My Applications</h3>
             <div class="applications-grid" id="citizenApplications">
                 
                 <div class="application-card">
@@ -309,7 +309,7 @@
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="birthDate">Date of Birth</label>
-                            <input type="date" id="birthDate" class="form-input" required>
+                            <input type="date" id="birthDate" class="form-input" min="1900-01-01" required>
                         </div>
                     </div>
                     <div class="form-row">
@@ -403,7 +403,7 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label class="form-label" for="marriageDate">Marriage Date</label>
-                            <input type="date" id="marriageDate" class="form-input" required>
+                            <input type="date" id="marriageDate" class="form-input" min="1900-01-01" required>
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="ceremonyType">Ceremony Type</label>
@@ -728,33 +728,49 @@
 
     // --- Page & Section Navigation ---
 
-    function showPage(pageId) {
+    function showPage(pageId, moveFocus = true) {
         // Hide all pages
         document.querySelectorAll('.page').forEach(page => {
             page.classList.remove('active');
         });
         
         // Show the target page
-        const targetPage = document.getElementById(pageId + '-page');
-        if (targetPage) {
-            targetPage.classList.add('active');
-        } else {
+        let targetPage = document.getElementById(pageId + '-page');
+        if (!targetPage) {
             // Default to home if page not found
-            document.getElementById('home-page').classList.add('active');
+            targetPage = document.getElementById('home-page');
         }
+        targetPage.classList.add('active');
         
         // Update header tabs
         document.querySelectorAll('.tab-btn').forEach(btn => {
             btn.classList.remove('active');
+            btn.removeAttribute('aria-current');
         });
+        let activeTab = null;
         if (pageId === 'home') {
-            document.querySelector('.tab-btn[onclick="showPage(\'home\')"]').classList.add('active');
+            activeTab = document.querySelector('.tab-btn[onclick="showPage(\'home\')"]');
         } else if (pageId.startsWith('citizen') || pageId.startsWith('apply-')) {
-            document.querySelector('.tab-btn[onclick="showPage(\'citizen\')"]').classList.add('active');
+            activeTab = document.querySelector('.tab-btn[onclick="showPage(\'citizen\')"]');
+        }
+        if (activeTab) {
+            activeTab.classList.add('active');
+            activeTab.setAttribute('aria-current', 'page');
         }
         
         // Scroll to top
         window.scrollTo(0, 0);
+
+        // The button that was pressed may now be hidden (a footer link, a
+        // form's submit), so give keyboard and screen reader users the new
+        // page's heading instead of losing focus.
+        if (moveFocus) {
+            const heading = targetPage.querySelector('h1, h2');
+            if (heading) {
+                heading.setAttribute('tabindex', '-1');
+                heading.focus({ preventScroll: true });
+            }
+        }
     }
 
     function showAdminSection(sectionId, scrollToSection = true) {
@@ -769,8 +785,11 @@
         // Update active menu item
         document.querySelectorAll('.admin-menu-item').forEach(item => {
             item.classList.remove('active');
+            item.removeAttribute('aria-current');
         });
-        document.querySelector(`.admin-menu-item[onclick*="'${sectionId}'"]`).classList.add('active');
+        const menuItem = document.querySelector(`.admin-menu-item[onclick*="'${sectionId}'"]`);
+        menuItem.classList.add('active');
+        menuItem.setAttribute('aria-current', 'page');
 
         // On narrow screens the menu sits above the content and fills the
         // screen, so bring the chosen section into view.
@@ -781,7 +800,22 @@
 
     // --- Authentication ---
 
+    const CITIZEN_WELCOME = 'Welcome to SyncAddis Citizen Portal';
+
+    // The simulated sign-in waits a second. Remember it so a log out or a
+    // second sign-in in that second doesn't get overridden when it finishes.
+    let pendingLogin = null;
+
+    function cancelPendingLogin() {
+        if (!pendingLogin) return;
+        clearTimeout(pendingLogin.timer);
+        pendingLogin.btn.classList.remove('loading');
+        pendingLogin.btn.disabled = false;
+        pendingLogin = null;
+    }
+
     function login(userType) {
+        cancelPendingLogin();
         const authBtn = (userType === 'admin') 
             ? document.querySelector('#admin-login-page .btn-login-submit') 
             : document.querySelector('#login-page .btn-login-submit');
@@ -789,7 +823,8 @@
         authBtn.classList.add('loading');
         authBtn.disabled = true;
 
-        setTimeout(() => { // Simulate API call
+        const timer = setTimeout(() => { // Simulate API call
+            pendingLogin = null;
             authBtn.classList.remove('loading');
             authBtn.disabled = false;
             
@@ -806,10 +841,13 @@
                 showPage('citizen');
             }
         }, 1000);
+        pendingLogin = { timer, btn: authBtn };
     }
 
     function logout() {
+        cancelPendingLogin();
         activeUser = null;
+        document.getElementById('citizenWelcome').innerText = CITIZEN_WELCOME;
         showPage('home');
         updateHeader();
     }
@@ -834,7 +872,7 @@
 
     function submitApplication(type) {
         const now = new Date();
-        const appId = `${type.slice(0, 2).toUpperCase()}-${now.getFullYear()}-${Math.floor(Math.random() * 900) + 100}`;
+        const appId = makeAppId(type, now.getFullYear(), existingAppIds());
         const serviceName = type === 'birth' ? 'Birth Certificate' : (type === 'marriage' ? 'Marriage Certificate' : 'Business Permit');
         // 'numeric' is the valid option; a literal year like '2025' throws a RangeError and stopped the modal from opening.
         const submitDate = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
@@ -850,8 +888,33 @@
         if (form) form.reset();
 
         // Show modal
+        modalReturnFocus = document.activeElement;
         document.getElementById('notificationModal').style.display = 'flex';
         document.querySelector('#notificationModal .modal-close').focus();
+    }
+
+    // Same prefixes as the sample card (BC-2025-891). A random 3-digit number
+    // could repeat, so skip any ID already on the page.
+    const APP_PREFIX = { birth: 'BC', marriage: 'MC', business: 'BP' };
+
+    function makeAppId(type, year, existing, rand = Math.random) {
+        const prefix = APP_PREFIX[type] || 'AP';
+        for (let i = 0; i < 50; i++) {
+            const id = `${prefix}-${year}-${Math.floor(rand() * 900) + 100}`;
+            if (!existing.has(id)) return id;
+        }
+        let n = 1000;
+        while (existing.has(`${prefix}-${year}-${n}`)) n++;
+        return `${prefix}-${year}-${n}`;
+    }
+
+    function existingAppIds() {
+        const ids = new Set();
+        document.querySelectorAll('#citizenApplications .application-card').forEach(card => {
+            const value = card.querySelector('.detail-value');
+            if (value) ids.add(value.textContent.trim());
+        });
+        return ids;
     }
 
     // Adds the just-submitted application to "My Applications" so the
@@ -875,14 +938,37 @@
         list.insertBefore(card, list.firstChild);
     }
 
-    function closeModal() {
+    // Where keyboard focus goes back to when the dialog closes.
+    let modalReturnFocus = null;
+
+    function closeModal(restoreFocus = true) {
         document.getElementById('notificationModal').style.display = 'none';
+        const back = modalReturnFocus;
+        modalReturnFocus = null;
+        if (restoreFocus && back && back.isConnected && back.offsetParent !== null) back.focus();
     }
 
     // Close the dialog with Escape or a click on the dark backdrop.
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && document.getElementById('notificationModal').style.display === 'flex') {
+        const modal = document.getElementById('notificationModal');
+        if (modal.style.display !== 'flex') return;
+        if (e.key === 'Escape') {
             closeModal();
+        } else if (e.key === 'Tab') {
+            // Keep Tab inside the dialog while it is open.
+            const items = modal.querySelectorAll('button');
+            const first = items[0];
+            const last = items[items.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            } else if (!modal.contains(document.activeElement)) {
+                e.preventDefault();
+                first.focus();
+            }
         }
     });
     document.getElementById('notificationModal').addEventListener('click', (e) => {
@@ -890,10 +976,12 @@
     });
 
     function viewMyApplications() {
-        closeModal();
-        showPage('citizen');
-        // Scroll to the "My Applications" section
-        document.getElementById('myApplicationsAnchor').scrollIntoView({ behavior: 'smooth' });
+        closeModal(false);
+        showPage('citizen', false);
+        // Scroll to the "My Applications" section and put keyboard focus there.
+        const anchor = document.getElementById('myApplicationsAnchor');
+        anchor.focus({ preventScroll: true });
+        anchor.scrollIntoView({ behavior: 'smooth' });
     }
 
     // --- Admin Dashboard Charts ---
@@ -993,7 +1081,7 @@
             const input = document.getElementById(id);
             if (input) input.max = todayIso;
         });
-        showPage('home');
+        showPage('home', false);
     });
 
 </script>
