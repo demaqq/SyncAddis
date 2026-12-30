@@ -71,7 +71,7 @@ header {
     background-clip: text;
 }
 
-.logo h1 {
+.logo .logo-title {
     font-size: 1.8rem;
     font-weight: 800;
     margin-bottom: 0.25rem;
