@@ -27,3 +27,10 @@ and the repository root as the output folder.
 - A Content-Security-Policy in `index.html` blocks any network request or
   form post, so the demo cannot send what people type. Connecting a real
   back end means changing `connect-src` and `form-action` there.
+
+## Test it
+
+`node --test tests/` (Node 18 or newer, no packages to install). The tests
+check that every id, page and label the script points to exists, and run
+the page script against a small stand-in DOM for sign-in, log out, the
+application IDs and keyboard focus.
