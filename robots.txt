@@ -1,0 +1,5 @@
+# SyncAddis prototype. Replace the placeholder domain below with the real one.
+User-agent: *
+Allow: /
+
+Sitemap: https://syncaddis.example/sitemap.xml

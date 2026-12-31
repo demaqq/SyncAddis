@@ -71,7 +71,7 @@ header {
     background-clip: text;
 }
 
-.logo h1 {
+.logo .logo-title {
     font-size: 1.8rem;
     font-weight: 800;
     margin-bottom: 0.25rem;
@@ -830,9 +830,7 @@ header {
 .btn-outline:hover {
     background-color: var(--gray-100);
 }
-    
-/* === NEW CSS FOR REFINEMENTS === */
-    
+
 /* Progress Bar for Work Plan */
 .progress-container {
     width: 100%;
@@ -912,8 +910,6 @@ header {
     color: var(--gray-700);
     margin-left: 0.5rem;
 }
-
-/* === END NEW CSS === */
 
 /* Footer */
 footer {
@@ -1123,31 +1119,6 @@ footer {
     
 .btn-login-submit .spinner {
     display: none;
-}
-
-/* SyncAddis Branding */
-.syncaddis-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.25rem 0.75rem;
-    background: linear-gradient(135deg, #8b5cf6, #ec4899);
-    color: white;
-    border-radius: 9999px;
-    font-weight: 600;
-    font-size: 0.875rem;
-    margin-left: 0.5rem;
-}
-
-.sync-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 20px;
-    height: 20px;
-    background: white;
-    border-radius: 50%;
-    font-size: 0.75rem;
 }
 
 /* Responsive Design */
