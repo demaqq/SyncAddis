@@ -28,7 +28,7 @@
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, 'Noto Sans Ethiopic', 'Nyala', 'Abyssinica SIL', sans-serif;
     background-color: #f8fafc;
     color: #334155;
     line-height: 1.6;
@@ -71,7 +71,7 @@ header {
     background-clip: text;
 }
 
-.logo h1 {
+.logo .logo-title {
     font-size: 1.8rem;
     font-weight: 800;
     margin-bottom: 0.25rem;
@@ -164,7 +164,9 @@ header {
 
 /* Main Content */
 .main-content {
-    padding: 2rem 0;
+    /* Keep the container's side padding (a plain "2rem 0" removed it, so
+       cards touched the screen edges). */
+    padding: 2rem 1rem;
     min-height: calc(100vh - 120px);
 }
 
@@ -341,7 +343,7 @@ header {
     border-radius: 0.75rem;
     font-size: 1rem;
     transition: all 0.3s ease;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, 'Noto Sans Ethiopic', 'Nyala', 'Abyssinica SIL', sans-serif;
     background: white;
 }
 
@@ -828,9 +830,7 @@ header {
 .btn-outline:hover {
     background-color: var(--gray-100);
 }
-    
-/* === NEW CSS FOR REFINEMENTS === */
-    
+
 /* Progress Bar for Work Plan */
 .progress-container {
     width: 100%;
@@ -881,11 +881,10 @@ header {
     margin-bottom: 0.75rem;
 }
     
-/* FIX APPLIED HERE: Added font-family for default list item */
 .admin-card-list li::before {
-    content: '\f00c'; /* FontAwesome check icon */
-    font-family: 'Font Awesome 6 Free'; /* <--- FIX: Added font family */
-    font-weight: 900;
+    /* Plain characters, so the marks still show if the icon font can't load. */
+    content: '\2713';
+    font-weight: 700;
     position: absolute;
     left: 0;
     top: 2px;
@@ -893,14 +892,12 @@ header {
 }
     
 .admin-card-list.research li::before {
-    content: '\f058'; /* FontAwesome check-circle */
-    font-family: 'Font Awesome 6 Free'; /* Ensure font family is set */
+    content: '\2714';
     color: var(--primary);
 }
     
 .admin-card-list.comm li::before {
-    content: '\f044'; /* FontAwesome edit/pen */
-    font-family: 'Font Awesome 6 Free'; /* Ensure font family is set */
+    content: '\270E';
     color: var(--warning);
 }
     
@@ -913,8 +910,6 @@ header {
     color: var(--gray-700);
     margin-left: 0.5rem;
 }
-
-/* === END NEW CSS === */
 
 /* Footer */
 footer {
@@ -1050,7 +1045,8 @@ footer {
     margin: 0 auto 1.5rem;
 }
     
-.modal-icon-wrapper i {
+.modal-icon-wrapper i,
+.modal-tick {
     font-size: 2.5rem;
     color: #10b981;
 }
@@ -1125,31 +1121,6 @@ footer {
     display: none;
 }
 
-/* SyncAddis Branding */
-.syncaddis-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.25rem 0.75rem;
-    background: linear-gradient(135deg, #8b5cf6, #ec4899);
-    color: white;
-    border-radius: 9999px;
-    font-weight: 600;
-    font-size: 0.875rem;
-    margin-left: 0.5rem;
-}
-
-.sync-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 20px;
-    height: 20px;
-    background: white;
-    border-radius: 50%;
-    font-size: 0.75rem;
-}
-
 /* Responsive Design */
 @media (max-width: 1200px) {
     .kpi-grid {
@@ -1210,4 +1181,186 @@ footer {
     .application-details {
         grid-template-columns: 1fr;
     }
+}
+
+/* Prototype notice */
+.demo-banner {
+    background: #fef3c7;
+    color: #78350f;
+    border-bottom: 1px solid #f59e0b;
+    padding: 0.75rem 1rem;
+    text-align: center;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.demo-note {
+    background: #fef3c7;
+    color: #78350f;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+}
+
+/* Keyboard focus */
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input[type="checkbox"]:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+}
+
+/* Small screens (phones) */
+/* Keep the dialog's buttons on screen: only the body scrolls when the
+   dialog is taller than the window. */
+.modal-content {
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+    /* The stacked header is tall on phones; let it scroll away instead of covering half the screen. */
+    header {
+        position: static;
+    }
+
+    .auth-buttons,
+    .modal-footer {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .tab-btn,
+    .btn-login {
+        padding: 0.75rem 1rem;
+    }
+
+    .hero-section {
+        padding: 2.5rem 0;
+    }
+
+    .hero-content {
+        padding: 0 1rem;
+    }
+
+    .hero-content h1,
+    .citizen-header h2 {
+        font-size: 2rem;
+    }
+
+    .features-grid,
+    .services-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    }
+
+    .login-container {
+        margin: 2rem auto;
+    }
+
+    .login-form,
+    .application-form {
+        padding: 1.5rem;
+    }
+
+    .modal-header,
+    .modal-body,
+    .modal-footer {
+        padding: 1rem 1.25rem;
+    }
+
+    .modal-body-content {
+        padding: 0.5rem 0;
+    }
+
+    .modal-icon-wrapper {
+        width: 56px;
+        height: 56px;
+        margin-bottom: 1rem;
+    }
+
+    .modal-title,
+    .modal-body h4 {
+        font-size: 1.25rem;
+    }
+
+    .modal-body p {
+        font-size: 1rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .modal-summary-row {
+        gap: 1rem;
+    }
+
+    .chart-container {
+        height: 260px;
+    }
+}
+
+.btn-outline:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+span.forgot-password {
+    color: var(--gray-500);
+}
+
+span.forgot-password:hover {
+    text-decoration: none;
+}
+
+.chart-fallback {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1rem;
+    color: var(--gray-600);
+    background: var(--gray-100);
+    border-radius: 0.75rem;
+}
+
+/* Visible text, so the button still shows if the icon font can't load. */
+.btn-logout {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.25rem;
+    padding: 0.4rem 0.75rem;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 0.5rem;
+    color: white;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.btn-logout:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* "View My Applications" scrolls here; leave room for the sticky header
+   so the heading isn't hidden under it (the header scrolls away on phones). */
+@media (min-width: 769px) {
+    #myApplicationsAnchor {
+        scroll-margin-top: 130px;
+    }
+}
+
+/* Headings get focus when a page opens (for keyboard and screen reader
+   users); they aren't controls, so no focus ring. */
+[tabindex="-1"]:focus {
+    outline: none;
 }
