@@ -3,13 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Only the two pinned CDNs may load code or styles; connect-src and form-action 'none' guarantee this demo never sends what people type. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+    <!-- No inline script is allowed, and only jsDelivr may serve code, styles or fonts (each file pinned with an integrity hash). connect-src and form-action 'none' guarantee this demo never sends what people type. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
     <meta name="referrer" content="no-referrer">
-    <title>SyncAddis - Integrated E-Government Platform (Prototype)</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <title>SyncAddis prototype: Addis Ababa e-services demo (not official)</title>
+    <meta name="description" content="SyncAddis is a concept prototype showing how birth certificate, marriage certificate and business permit applications in Addis Ababa could work online. Not an official city service: nothing you enter is sent.">
+    <!-- Placeholder domain: replace https://syncaddis.example/ here, in robots.txt and in sitemap.xml once the real address is known. -->
+    <link rel="canonical" href="https://syncaddis.example/">
+    <meta name="theme-color" content="#1e40af">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SyncAddis prototype">
+    <meta property="og:title" content="SyncAddis prototype: Addis Ababa e-services demo">
+    <meta property="og:description" content="A concept demo of online city services for Addis Ababa. Not an official Addis Ababa City Administration service.">
+    <meta property="og:url" content="https://syncaddis.example/">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="SyncAddis prototype: Addis Ababa e-services demo">
+    <meta name="twitter:description" content="A concept demo of online city services for Addis Ababa. Not an official city service.">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "SyncAddis prototype",
+        "url": "https://syncaddis.example/",
+        "inLanguage": "en",
+        "description": "Concept prototype of online services for Addis Ababa. Not an official Addis Ababa City Administration service; nothing entered is sent or stored."
+    }
+    </script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="index.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="app.js" defer></script>
 </head>
 <body>
     <header>
@@ -18,24 +42,24 @@
                 <div class="logo">
                     <i class="fas fa-sync-alt" aria-hidden="true"></i>
                    <div>
-                        <h1>SyncAddis</h1>
+                        <p class="logo-title">SyncAddis</p>
                         <div class="subtitle">Integrated E-Government Platform for Addis Ababa</div>
                     </div>
                 </div>
                 <div class="nav-tabs">
-                    <button class="tab-btn active" onclick="showPage('home')">
+                    <button class="tab-btn active" data-page="home">
                         <i class="fas fa-home" aria-hidden="true"></i> Home
                     </button>
-                    <button class="tab-btn" onclick="showPage('citizen')">
+                    <button class="tab-btn" data-page="citizen">
                         <i class="fas fa-user" aria-hidden="true"></i> Citizen Portal
                     </button>
                 </div>
                 <div class="auth-buttons" id="authButtons">
-                    <button class="btn-login" onclick="showPage('login')">
+                    <button class="btn-login" data-page="login">
                         <i class="fas fa-sign-in-alt" aria-hidden="true"></i> Login
                     </button>
-                    <button class="btn-login" onclick="showPage('admin-login')">
-                        <i class="fas fa-user-shield" aria-hidden="true"></i> Admin Login
+                    <button class="btn-login" data-page="admin-login">
+                        <i class="fas fa-user-shield" aria-hidden="true"></i> Admin Demo
                     </button>
                 </div>
                 <div class="user-menu" id="userMenu" style="display: none;">
@@ -44,7 +68,7 @@
                         <div id="userName" style="font-weight: 600;">Addis Ababa Admin</div>
                         <div id="userRole" style="font-size: 0.8rem; opacity: 0.8;">System Administrator</div>
                     </div>
-                    <button class="btn-logout" onclick="logout()">
+                    <button class="btn-logout" data-action="logout">
                         <i class="fas fa-sign-out-alt" aria-hidden="true"></i> Log out
                     </button>
                 </div>
@@ -61,7 +85,7 @@
         <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
             <div class="modal-header">
                 <h3 class="modal-title" id="modalTitle">Demo Application Created</h3>
-                <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+                <button class="modal-close" data-action="close-modal" aria-label="Close">&times;</button>
             </div>
             <div class="modal-body">
                 <div class="modal-body-content">
@@ -95,8 +119,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="btn-outline" onclick="closeModal()">Close</button>
-                <button class="btn-login-submit" onclick="viewMyApplications()">View My Applications</button>
+                <button class="btn-outline" data-action="close-modal">Close</button>
+                <button class="btn-login-submit" data-action="view-applications">View My Applications</button>
             </div>
         </div>
     </div>
@@ -109,11 +133,11 @@
                     <h1>From Queues to Clicks: Our Story</h1>
                    
                     <div class="hero-buttons">
-                        <button class="btn-hero btn-citizen" onclick="showPage('citizen')">
+                        <button class="btn-hero btn-citizen" data-page="citizen">
                             <i class="fas fa-user" aria-hidden="true"></i> Start Your Journey
                         </button>
-                        <button class="btn-hero btn-admin" onclick="showPage('admin-login')">
-                            <i class="fas fa-user-shield" aria-hidden="true"></i> Administrator Login
+                        <button class="btn-hero btn-admin" data-page="admin-login">
+                            <i class="fas fa-user-shield" aria-hidden="true"></i> Administrator Demo
                         </button>
                     </div>
                     <p style="font-size: 1rem; opacity: 0.8;">
@@ -126,27 +150,27 @@
                     <div class="feature-icon">
                         <i class="fas fa-sync-alt" aria-hidden="true"></i>
                     </div>
-                    <h3 class="feature-title">Integrated System</h3>
+                    <h2 class="feature-title">Integrated System</h2>
                     <p class="feature-desc">Connect kebele, woreda, and kifle-ketema systems for seamless service delivery across all administrative levels.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-file-alt" aria-hidden="true"></i>
                     </div>
-                    <h3 class="feature-title">Digital Applications</h3>
+                    <h2 class="feature-title">Digital Applications</h2>
                     <p class="feature-desc">Apply for essential documents like birth certificates, marriage certificates, and business permits online.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-chart-line" aria-hidden="true"></i>
                     </div>
-                    <h3 class="feature-title">Real-time Tracking</h3>
+                    <h2 class="feature-title">Real-time Tracking</h2>
                     <p class="feature-desc">Track the status of your applications in real-time and receive notifications about important updates.</p>
                 </div>
             </div>
 
             <div style="text-align: center; padding: 3rem 1rem; background: var(--gray-100); border-radius: 1.5rem;">
-                <h3 style="font-size: 2rem; font-weight: 700; margin-bottom: 1rem; color: var(--dark);">A Prototype for Addis Ababa</h3>
+                <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: 1rem; color: var(--dark);">A Prototype for Addis Ababa</h2>
                 <p style="font-size: 1.25rem; color: var(--gray-600); max-width: 800px; margin: 0 auto;">
                     SyncAddis is a concept prototype showing how kebele, woreda, and sub-city services could work together online. It is not connected to any government office.
                 </p>
@@ -159,15 +183,15 @@
                     <h2>Citizen Login</h2>
                     <p>Access your applications and services</p>
                 </div>
-                <form class="login-form" onsubmit="event.preventDefault(); login('citizen')">
-                    <p class="demo-note">Demo sign-in: any ID and password work. Do not enter a real password.</p>
+                <form class="login-form" data-login="citizen">
+                    <p class="demo-note">Demo sign-in: any ID works and no password is needed. Do not enter a real password.</p>
                     <div class="form-group">
                         <label class="form-label" for="citizenId">Citizen ID / Phone Number</label>
                         <input type="text" id="citizenId" class="form-input" placeholder="Enter your ID (e.g., 'citizen')" required value="citizen">
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="citizenPassword">Password</label>
-                        <input type="password" id="citizenPassword" class="form-input" placeholder="Enter your password" required value="pass">
+                        <input type="password" id="citizenPassword" class="form-input" placeholder="Not needed in this demo" autocomplete="off">
                     </div>
                     <div class="remember-forgot">
                         <div class="remember">
@@ -190,18 +214,18 @@
         <section id="admin-login-page" class="page">
             <div class="login-container">
                 <div class="login-header">
-                    <h2>Administrator Login</h2>
+                    <h2>Administrator Login (Demo)</h2>
                     <p>Access the administrative dashboard</p>
                 </div>
-                <form class="login-form" onsubmit="event.preventDefault(); login('admin')">
-                    <p class="demo-note">Demo sign-in: any username and password work. Do not enter a real password.</p>
+                <form class="login-form" data-login="admin">
+                    <p class="demo-note">Demo sign-in: any username works and no password is needed. Do not enter a real password. There is no real administrator account behind this page.</p>
                     <div class="form-group">
                         <label class="form-label" for="adminUsername">Username</label>
                         <input type="text" id="adminUsername" class="form-input" placeholder="Enter your username" required value="admin">
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="adminPassword">Password</label>
-                        <input type="password" id="adminPassword" class="form-input" placeholder="Enter your password" required value="password">
+                        <input type="password" id="adminPassword" class="form-input" placeholder="Not needed in this demo" autocomplete="off">
                     </div>
                     <div class="remember-forgot">
                         <div class="remember">
@@ -231,31 +255,31 @@
             <div class="services-grid">
                 <div class="service-card">
                     <div class="service-icon-large" aria-hidden="true">👶</div>
-                    <h3 class="service-title-large">Birth Certificate</h3>
+                    <h4 class="service-title-large">Birth Certificate</h4>
                     <p class="service-desc-large">Register newborns and obtain official birth certificates. Processing time: 3-5 days.</p>
-                    <button class="btn-apply" onclick="showPage('apply-birth')">
+                    <button class="btn-apply" data-page="apply-birth">
                         <i class="fas fa-file-alt" aria-hidden="true"></i> Apply Now
                     </button>
                 </div>
                 <div class="service-card">
                     <div class="service-icon-large" aria-hidden="true">💍</div>
-                    <h3 class="service-title-large">Marriage Certificate</h3>
+                    <h4 class="service-title-large">Marriage Certificate</h4>
                     <p class="service-desc-large">Register marriages and obtain official marriage certificates. Processing time: 5-7 days.</p>
-                    <button class="btn-apply" onclick="showPage('apply-marriage')">
+                    <button class="btn-apply" data-page="apply-marriage">
                         <i class="fas fa-file-alt" aria-hidden="true"></i> Apply Now
                     </button>
                 </div>
                 <div class="service-card">
                     <div class="service-icon-large" aria-hidden="true">🏢</div>
-                    <h3 class="service-title-large">Business Permit</h3>
+                    <h4 class="service-title-large">Business Permit</h4>
                     <p class="service-desc-large">Register your business and obtain permits for commercial activities. Processing time: 7-15 days.</p>
-                    <button class="btn-apply" onclick="showPage('apply-business')">
+                    <button class="btn-apply" data-page="apply-business">
                         <i class="fas fa-file-alt" aria-hidden="true"></i> Apply Now
                     </button>
                 </div>
             </div>
 
-            <h3 style="font-size: 1.75rem; font-weight: 700; margin: 3rem 0 1.5rem; color: var(--dark);" id="myApplicationsAnchor">My Applications</h3>
+            <h3 style="font-size: 1.75rem; font-weight: 700; margin: 3rem 0 1.5rem; color: var(--dark);" id="myApplicationsAnchor" tabindex="-1">My Applications</h3>
             <div class="applications-grid" id="citizenApplications">
                 
                 <div class="application-card">
@@ -301,7 +325,7 @@
         <section id="apply-birth-page" class="page">
             <div class="application-form">
                 <h2 class="form-title">Birth Certificate Application</h2>
-                <form onsubmit="event.preventDefault(); submitApplication('birth')">
+                <form data-apply="birth">
                     <div class="form-row">
                         <div class="form-group">
                             <label class="form-label" for="childName">Child's Full Name</label>
@@ -309,7 +333,7 @@
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="birthDate">Date of Birth</label>
-                            <input type="date" id="birthDate" class="form-input" required>
+                            <input type="date" id="birthDate" class="form-input" min="1900-01-01" required>
                         </div>
                     </div>
                     <div class="form-row">
@@ -389,7 +413,7 @@
         <section id="apply-marriage-page" class="page">
             <div class="application-form">
                 <h2 class="form-title">Marriage Certificate Application</h2>
-                <form onsubmit="event.preventDefault(); submitApplication('marriage')">
+                <form data-apply="marriage">
                     <div class="form-row">
                         <div class="form-group">
                             <label class="form-label" for="brideName">Bride's Full Name</label>
@@ -403,7 +427,7 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label class="form-label" for="marriageDate">Marriage Date</label>
-                            <input type="date" id="marriageDate" class="form-input" required>
+                            <input type="date" id="marriageDate" class="form-input" min="1900-01-01" required>
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="ceremonyType">Ceremony Type</label>
@@ -446,7 +470,7 @@
         <section id="apply-business-page" class="page">
             <div class="application-form">
                 <h2 class="form-title">Business Permit Application</h2>
-                <form onsubmit="event.preventDefault(); submitApplication('business')">
+                <form data-apply="business">
                     <div class="form-row">
                         <div class="form-group">
                             <label class="form-label" for="businessName">Business Name</label>
@@ -474,22 +498,22 @@
             <div class="admin-layout">
                 <aside class="admin-sidebar">
                     <ul class="admin-menu">
-                        <li><a href="#" class="admin-menu-item active" onclick="event.preventDefault(); showAdminSection('dashboard')">
+                        <li><a href="#" class="admin-menu-item active" data-section="dashboard">
                             <i class="fas fa-home" aria-hidden="true"></i> Dashboard
                         </a></li>
-                        <li><a href="#" class="admin-menu-item" onclick="event.preventDefault(); showAdminSection('applications')">
+                        <li><a href="#" class="admin-menu-item" data-section="applications">
                             <i class="fas fa-file-alt" aria-hidden="true"></i> Applications
                         </a></li>
-                        <li><a href="#" class="admin-menu-item" onclick="event.preventDefault(); showAdminSection('projects')">
+                        <li><a href="#" class="admin-menu-item" data-section="projects">
                             <i class="fas fa-tasks" aria-hidden="true"></i> Project & Research
                         </a></li>
-                        <li><a href="#" class="admin-menu-item" onclick="event.preventDefault(); showAdminSection('analytics')">
+                        <li><a href="#" class="admin-menu-item" data-section="analytics">
                             <i class="fas fa-chart-bar" aria-hidden="true"></i> Analytics
                         </a></li>
-                        <li><a href="#" class="admin-menu-item" onclick="event.preventDefault(); showAdminSection('units')">
+                        <li><a href="#" class="admin-menu-item" data-section="units">
                             <i class="fas fa-building" aria-hidden="true"></i> Administrative Units
                         </a></li>
-                        <li><a href="#" class="admin-menu-item" onclick="event.preventDefault(); logout()">
+                        <li><a href="#" class="admin-menu-item" data-action="logout">
                             <i class="fas fa-sign-out-alt" aria-hidden="true"></i> Logout
                         </a></li>
                     </ul>
@@ -693,18 +717,18 @@
                 <div class="footer-section">
                     <h3>Quick Links</h3>
                     <ul>
-                        <li><a href="#" onclick="event.preventDefault(); showPage('home')">Home</a></li>
-                        <li><a href="#" onclick="event.preventDefault(); showPage('citizen')">Citizen Portal</a></li>
-                        <li><a href="#" onclick="event.preventDefault(); showPage('login')">Citizen Login</a></li>
-                        <li><a href="#" onclick="event.preventDefault(); showPage('admin-login')">Admin Login</a></li>
+                        <li><a href="#" data-page="home">Home</a></li>
+                        <li><a href="#" data-page="citizen">Citizen Portal</a></li>
+                        <li><a href="#" data-page="login">Citizen Login</a></li>
+                        <li><a href="#" data-page="admin-login">Admin Demo</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
                     <h3>Services</h3>
                     <ul>
-                        <li><a href="#" onclick="event.preventDefault(); showPage('apply-birth')">Birth Certificate</a></li>
-                        <li><a href="#" onclick="event.preventDefault(); showPage('apply-marriage')">Marriage Certificate</a></li>
-                        <li><a href="#" onclick="event.preventDefault(); showPage('apply-business')">Business Permit</a></li>
+                        <li><a href="#" data-page="apply-birth">Birth Certificate</a></li>
+                        <li><a href="#" data-page="apply-marriage">Marriage Certificate</a></li>
+                        <li><a href="#" data-page="apply-business">Business Permit</a></li>
                         <li><span style="color: var(--gray-400);">Residence Certificate (coming soon)</span></li>
                     </ul>
                 </div>
@@ -721,282 +745,6 @@
         </div>
     </footer>
 
-<script>
-    let activeUser = null;
-    let applicationsChartInstance = null;
-    let serviceChartInstance = null;
-
-    // --- Page & Section Navigation ---
-
-    function showPage(pageId) {
-        // Hide all pages
-        document.querySelectorAll('.page').forEach(page => {
-            page.classList.remove('active');
-        });
-        
-        // Show the target page
-        const targetPage = document.getElementById(pageId + '-page');
-        if (targetPage) {
-            targetPage.classList.add('active');
-        } else {
-            // Default to home if page not found
-            document.getElementById('home-page').classList.add('active');
-        }
-        
-        // Update header tabs
-        document.querySelectorAll('.tab-btn').forEach(btn => {
-            btn.classList.remove('active');
-        });
-        if (pageId === 'home') {
-            document.querySelector('.tab-btn[onclick="showPage(\'home\')"]').classList.add('active');
-        } else if (pageId.startsWith('citizen') || pageId.startsWith('apply-')) {
-            document.querySelector('.tab-btn[onclick="showPage(\'citizen\')"]').classList.add('active');
-        }
-        
-        // Scroll to top
-        window.scrollTo(0, 0);
-    }
-
-    function showAdminSection(sectionId, scrollToSection = true) {
-        // Hide all admin sections
-        document.querySelectorAll('.admin-section').forEach(section => {
-            section.classList.remove('active');
-        });
-        
-        // Show the target section
-        document.getElementById('admin-' + sectionId + '-section').classList.add('active');
-        
-        // Update active menu item
-        document.querySelectorAll('.admin-menu-item').forEach(item => {
-            item.classList.remove('active');
-        });
-        document.querySelector(`.admin-menu-item[onclick*="'${sectionId}'"]`).classList.add('active');
-
-        // On narrow screens the menu sits above the content and fills the
-        // screen, so bring the chosen section into view.
-        if (scrollToSection && window.matchMedia('(max-width: 992px)').matches) {
-            document.getElementById('admin-' + sectionId + '-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-    }
-
-    // --- Authentication ---
-
-    function login(userType) {
-        const authBtn = (userType === 'admin') 
-            ? document.querySelector('#admin-login-page .btn-login-submit') 
-            : document.querySelector('#login-page .btn-login-submit');
-        
-        authBtn.classList.add('loading');
-        authBtn.disabled = true;
-
-        setTimeout(() => { // Simulate API call
-            authBtn.classList.remove('loading');
-            authBtn.disabled = false;
-            
-            if (userType === 'admin') {
-                activeUser = { type: 'admin', name: 'Addis Admin', avatar: 'AA', role: 'Demo Administrator' };
-                updateHeader();
-                showPage('admin-dashboard');
-                showAdminSection('dashboard', false);
-                initAdminCharts();
-            } else {
-                activeUser = { type: 'citizen', name: 'Citizen User', avatar: 'CU', role: 'Demo Citizen' };
-                document.getElementById('citizenWelcome').innerText = `Welcome back, ${activeUser.name}!`;
-                updateHeader();
-                showPage('citizen');
-            }
-        }, 1000);
-    }
-
-    function logout() {
-        activeUser = null;
-        showPage('home');
-        updateHeader();
-    }
-
-    function updateHeader() {
-        const authButtons = document.getElementById('authButtons');
-        const userMenu = document.getElementById('userMenu');
-        
-        if (activeUser) {
-            authButtons.style.display = 'none';
-            userMenu.style.display = 'flex';
-            document.getElementById('userName').innerText = activeUser.name;
-            document.getElementById('userAvatar').innerText = activeUser.avatar;
-            document.getElementById('userRole').innerText = activeUser.role;
-        } else {
-            authButtons.style.display = 'flex';
-            userMenu.style.display = 'none';
-        }
-    }
-
-    // --- Application & Modal Logic ---
-
-    function submitApplication(type) {
-        const now = new Date();
-        const appId = `${type.slice(0, 2).toUpperCase()}-${now.getFullYear()}-${Math.floor(Math.random() * 900) + 100}`;
-        const serviceName = type === 'birth' ? 'Birth Certificate' : (type === 'marriage' ? 'Marriage Certificate' : 'Business Permit');
-        // 'numeric' is the valid option; a literal year like '2025' throws a RangeError and stopped the modal from opening.
-        const submitDate = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-
-        // Update modal content
-        document.getElementById('generatedAppId').innerText = appId;
-        document.getElementById('modalAppId').innerText = appId;
-        document.getElementById('modalServiceType').innerText = serviceName;
-        document.getElementById('modalSubmitDate').innerText = submitDate;
-
-        addApplicationCard(serviceName, appId, submitDate);
-        const form = document.getElementById('apply-' + type + '-page').querySelector('form');
-        if (form) form.reset();
-
-        // Show modal
-        document.getElementById('notificationModal').style.display = 'flex';
-        document.querySelector('#notificationModal .modal-close').focus();
-    }
-
-    // Adds the just-submitted application to "My Applications" so the
-    // "View My Applications" button shows it (kept in this page only).
-    function addApplicationCard(serviceName, appId, submitDate) {
-        const list = document.getElementById('citizenApplications');
-        const template = list && list.querySelector('.application-card');
-        if (!template) return;
-        const card = template.cloneNode(true);
-        card.querySelector('.application-id').textContent = serviceName;
-        const values = card.querySelectorAll('.detail-value');
-        if (values[0]) values[0].textContent = appId;
-        if (values[1]) values[1].textContent = submitDate;
-        const badge = card.querySelector('.status-badge');
-        if (badge) badge.innerHTML = '<i class="fas fa-paper-plane" aria-hidden="true"></i> Submitted';
-        const bar = card.querySelector('.progress-bar');
-        if (bar) bar.style.width = '25%';
-        card.querySelectorAll('.progress-step').forEach((step, i) => {
-            step.classList.toggle('active', i === 0);
-        });
-        list.insertBefore(card, list.firstChild);
-    }
-
-    function closeModal() {
-        document.getElementById('notificationModal').style.display = 'none';
-    }
-
-    // Close the dialog with Escape or a click on the dark backdrop.
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && document.getElementById('notificationModal').style.display === 'flex') {
-            closeModal();
-        }
-    });
-    document.getElementById('notificationModal').addEventListener('click', (e) => {
-        if (e.target.id === 'notificationModal') closeModal();
-    });
-
-    function viewMyApplications() {
-        closeModal();
-        showPage('citizen');
-        // Scroll to the "My Applications" section
-        document.getElementById('myApplicationsAnchor').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    // --- Admin Dashboard Charts ---
-
-    // Canvas can't read CSS variables, so look the colour up first.
-    function cssVar(name) {
-        return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-    }
-
-    // If the Chart.js CDN can't load (offline, blocked network), say so in
-    // place of each chart instead of leaving blank boxes or throwing.
-    function showChartFallback(canvas) {
-        if (!canvas || canvas.dataset.fallback) return;
-        canvas.dataset.fallback = '1';
-        canvas.style.display = 'none';
-        const msg = document.createElement('p');
-        msg.className = 'chart-fallback';
-        msg.textContent = 'Chart unavailable: the chart library could not load. Check your connection and reload the page.';
-        canvas.parentNode.appendChild(msg);
-    }
-
-    function initAdminCharts() {
-        const appCtx = document.getElementById('applicationsChart');
-        const srvCtx = document.getElementById('serviceChart');
-
-        if (typeof Chart === 'undefined') {
-            showChartFallback(appCtx);
-            showChartFallback(srvCtx);
-            return;
-        }
-
-        Chart.defaults.font.family = "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif";
-        Chart.defaults.color = cssVar('--gray-600');
-
-        if (appCtx && !applicationsChartInstance) {
-            applicationsChartInstance = new Chart(appCtx, {
-                type: 'bar',
-                data: {
-                    labels: ['Bole', 'Yeka', 'Kolfe', 'Nifas Silk', 'Lideta', 'Arada'],
-                    datasets: [{
-                        label: 'Applications',
-                        data: [120, 88, 65, 92, 45, 30],
-                        backgroundColor: 'rgba(30, 64, 175, 0.7)',
-                        borderColor: cssVar('--primary-dark'),
-                        borderRadius: 5,
-                        borderWidth: 1
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
-                    scales: {
-                        y: { beginAtZero: true, grid: { color: cssVar('--gray-200') } },
-                        x: { grid: { display: false } }
-                    }
-                }
-            });
-        }
-
-        if (srvCtx && !serviceChartInstance) {
-            serviceChartInstance = new Chart(srvCtx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Birth Cert.', 'Marriage Cert.', 'Business Permit'],
-                    datasets: [{
-                        data: [450, 310, 190],
-                        backgroundColor: [
-                            cssVar('--primary'),
-                            cssVar('--secondary'),
-                            cssVar('--success')
-                        ],
-                        borderColor: cssVar('--light'),
-                        borderWidth: 4
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: { padding: 20 }
-                        }
-                    }
-                }
-            });
-        }
-    }
-    
-    // Initial setup
-    document.addEventListener('DOMContentLoaded', () => {
-        // Births and marriages being registered can't be in the future.
-        const today = new Date();
-        const todayIso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-        ['birthDate', 'marriageDate'].forEach(id => {
-            const input = document.getElementById(id);
-            if (input) input.max = todayIso;
-        });
-        showPage('home');
-    });
-
-</script>
 
 </body>
 </html>

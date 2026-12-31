@@ -28,7 +28,7 @@
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, 'Noto Sans Ethiopic', 'Nyala', 'Abyssinica SIL', sans-serif;
     background-color: #f8fafc;
     color: #334155;
     line-height: 1.6;
@@ -71,7 +71,7 @@ header {
     background-clip: text;
 }
 
-.logo h1 {
+.logo .logo-title {
     font-size: 1.8rem;
     font-weight: 800;
     margin-bottom: 0.25rem;
@@ -343,7 +343,7 @@ header {
     border-radius: 0.75rem;
     font-size: 1rem;
     transition: all 0.3s ease;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, 'Noto Sans Ethiopic', 'Nyala', 'Abyssinica SIL', sans-serif;
     background: white;
 }
 
@@ -830,9 +830,7 @@ header {
 .btn-outline:hover {
     background-color: var(--gray-100);
 }
-    
-/* === NEW CSS FOR REFINEMENTS === */
-    
+
 /* Progress Bar for Work Plan */
 .progress-container {
     width: 100%;
@@ -883,11 +881,10 @@ header {
     margin-bottom: 0.75rem;
 }
     
-/* FIX APPLIED HERE: Added font-family for default list item */
 .admin-card-list li::before {
-    content: '\f00c'; /* FontAwesome check icon */
-    font-family: 'Font Awesome 6 Free'; /* <--- FIX: Added font family */
-    font-weight: 900;
+    /* Plain characters, so the marks still show if the icon font can't load. */
+    content: '\2713';
+    font-weight: 700;
     position: absolute;
     left: 0;
     top: 2px;
@@ -895,14 +892,12 @@ header {
 }
     
 .admin-card-list.research li::before {
-    content: '\f058'; /* FontAwesome check-circle */
-    font-family: 'Font Awesome 6 Free'; /* Ensure font family is set */
+    content: '\2714';
     color: var(--primary);
 }
     
 .admin-card-list.comm li::before {
-    content: '\f044'; /* FontAwesome edit/pen */
-    font-family: 'Font Awesome 6 Free'; /* Ensure font family is set */
+    content: '\270E';
     color: var(--warning);
 }
     
@@ -915,8 +910,6 @@ header {
     color: var(--gray-700);
     margin-left: 0.5rem;
 }
-
-/* === END NEW CSS === */
 
 /* Footer */
 footer {
@@ -1126,31 +1119,6 @@ footer {
     
 .btn-login-submit .spinner {
     display: none;
-}
-
-/* SyncAddis Branding */
-.syncaddis-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.25rem 0.75rem;
-    background: linear-gradient(135deg, #8b5cf6, #ec4899);
-    color: white;
-    border-radius: 9999px;
-    font-weight: 600;
-    font-size: 0.875rem;
-    margin-left: 0.5rem;
-}
-
-.sync-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 20px;
-    height: 20px;
-    background: white;
-    border-radius: 50%;
-    font-size: 0.75rem;
 }
 
 /* Responsive Design */
@@ -1389,4 +1357,10 @@ span.forgot-password:hover {
     #myApplicationsAnchor {
         scroll-margin-top: 130px;
     }
+}
+
+/* Headings get focus when a page opens (for keyboard and screen reader
+   users); they aren't controls, so no focus ring. */
+[tabindex="-1"]:focus {
+    outline: none;
 }
